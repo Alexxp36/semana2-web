@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Notas</title>
+    <style>
+        table { border-collapse: collapse; width: 50%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .resaltado { background-color: #d4edda; color: #155724; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Registro de Estudiantes y Notas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Nota</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each listaEstudiantes}}
+            <tr>
+                <td>{{this.nombre}}</td>
+                <td {{#if this.sobresaliente}}class="resaltado"{{/if}}>{{this.nota}}</td>
+                <td>
+                    {{#if this.sobresaliente}}
+                        ⭐ Excelente
+                    {{else}}
+                        Regular
+                    {{/if}}
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    <br>
+    <a href="/">Volver al Inicio</a>
+</body>
+</html>
